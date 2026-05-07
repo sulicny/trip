@@ -1,0 +1,1738 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Private command center for the Central Europe Family Trip 2026 itinerary."
+    />
+    <title>Central Europe Family Trip 2026</title>
+    <style>
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f1e8;
+  color: #17241f;
+  --ink: #17241f;
+  --muted: #657169;
+  --paper: #fffaf0;
+  --surface: rgba(255, 250, 240, 0.88);
+  --line: rgba(35, 52, 45, 0.14);
+  --blue: #0f6f86;
+  --green: #2f6f4e;
+  --terracotta: #b8593f;
+  --stone: #d5c6a8;
+  --shadow: 0 20px 60px rgba(36, 45, 37, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    linear-gradient(135deg, rgba(15, 111, 134, 0.16), transparent 34%),
+    linear-gradient(225deg, rgba(184, 89, 63, 0.14), transparent 38%),
+    #f5f1e8;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  width: min(1800px, 100%);
+  margin: 0 auto;
+  padding: 22px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.brand,
+.top-actions,
+.quickbar,
+.filters,
+.link-row,
+.hero-actions {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 13px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #16251f;
+  color: #f7efe0;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand small {
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.top-actions {
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.icon-button,
+.primary-button,
+.secondary-button,
+.toggle {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ink);
+  background: rgba(255, 250, 240, 0.74);
+  cursor: pointer;
+}
+
+.icon-button:hover,
+.primary-button:hover,
+.secondary-button:hover,
+.toggle:hover,
+.tool-tab:hover,
+.calendar-cell:hover {
+  transform: translateY(-1px);
+}
+
+.primary-button {
+  background: #17241f;
+  color: #fff9ec;
+  border-color: #17241f;
+}
+
+.secondary-button {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 330px;
+  gap: 16px;
+  min-height: 620px;
+}
+
+.planner-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 410px);
+  gap: 16px;
+  align-items: start;
+}
+
+.day-rail,
+.atlas-panel,
+.today-panel,
+.calendar-panel,
+.selected-day-card,
+.quick-action,
+.tool-tab,
+.workspace,
+.region-brief,
+.attraction-card,
+.drive-leg,
+.reservation-card,
+.kit-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.day-rail,
+.today-panel,
+.calendar-panel,
+.selected-day-card,
+.workspace {
+  border-radius: 8px;
+}
+
+.calendar-panel,
+.selected-day-card {
+  padding: 18px;
+}
+
+.selected-day-card {
+  position: sticky;
+  top: 16px;
+}
+
+.selected-day-card .panel-title {
+  justify-content: space-between;
+  color: var(--terracotta);
+}
+
+.selected-day-card h1 {
+  font-size: clamp(2rem, 4vw, 3.9rem);
+  line-height: 0.98;
+  margin: 0 0 12px;
+}
+
+.selected-day-card > p {
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.day-rail {
+  padding: 14px;
+  overflow: hidden;
+}
+
+.rail-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 4px 14px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.rail-heading strong {
+  color: var(--ink);
+}
+
+.day-list {
+  display: grid;
+  gap: 7px;
+  max-height: 540px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.day-button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 9px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.day-button:hover,
+.day-button.active {
+  border-color: rgba(15, 111, 134, 0.3);
+  background: rgba(15, 111, 134, 0.09);
+}
+
+.day-number {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e7ddc5;
+  color: #26342e;
+  font-weight: 800;
+}
+
+.day-button strong,
+.day-button small {
+  display: block;
+}
+
+.day-button small {
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+.atlas-panel {
+  position: relative;
+  border-radius: 8px;
+  padding: 34px;
+  overflow: hidden;
+  min-height: 620px;
+  background:
+    linear-gradient(rgba(19, 32, 27, 0.48), rgba(19, 32, 27, 0.16)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85") center / cover;
+  color: #fff9ec;
+}
+
+.atlas-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 44%, rgba(255, 250, 240, 0.18), transparent 22%),
+    linear-gradient(90deg, rgba(17, 30, 25, 0.84), transparent 62%);
+  pointer-events: none;
+}
+
+.atlas-copy,
+.route-map {
+  position: relative;
+  z-index: 1;
+}
+
+.atlas-copy {
+  width: min(520px, 60%);
+}
+
+.atlas-label,
+.mini-label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  font-size: 0.72rem;
+  color: rgba(255, 249, 236, 0.78);
+}
+
+.workspace .atlas-label {
+  color: var(--terracotta);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2.45rem, 5vw, 5.8rem);
+  line-height: 0.94;
+  max-width: 760px;
+  margin: 12px 0 18px;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.45rem);
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: 1.08rem;
+  line-height: 1.18;
+  margin-bottom: 9px;
+}
+
+p {
+  color: inherit;
+  line-height: 1.55;
+}
+
+.atlas-copy p {
+  color: rgba(255, 249, 236, 0.88);
+  font-size: 1.06rem;
+}
+
+.hero-actions {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.route-map {
+  position: absolute;
+  inset: 38px 34px 34px 44%;
+  border: 1px solid rgba(255, 249, 236, 0.28);
+  border-radius: 8px;
+  background:
+    linear-gradient(rgba(255, 249, 236, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 249, 236, 0.15) 1px, transparent 1px),
+    rgba(10, 34, 39, 0.32);
+  background-size: 42px 42px;
+}
+
+.route-line {
+  position: absolute;
+  inset: 18% 12% 18% 16%;
+  border-left: 3px solid rgba(255, 249, 236, 0.76);
+  border-bottom: 3px solid rgba(255, 249, 236, 0.76);
+  transform: skew(-18deg);
+  border-radius: 0 0 0 70%;
+}
+
+.map-pin {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 249, 236, 0.8);
+  background: rgba(23, 36, 31, 0.72);
+  color: #fff9ec;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.map-pin.active {
+  background: var(--terracotta);
+}
+
+.pin-1 { left: 18%; top: 26%; }
+.pin-2 { left: 34%; top: 42%; }
+.pin-3 { left: 49%; top: 64%; }
+.pin-4 { left: 62%; top: 30%; }
+.pin-5 { left: 76%; top: 18%; }
+
+.map-card {
+  position: absolute;
+  right: 22px;
+  width: 190px;
+  padding: 14px;
+  border-radius: 8px;
+  background: rgba(255, 249, 236, 0.86);
+  color: var(--ink);
+}
+
+.map-card strong,
+.map-card span {
+  display: block;
+}
+
+.map-card span {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.vienna { top: 28px; }
+.adriatic { bottom: 28px; }
+
+.today-panel {
+  padding: 22px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--terracotta);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.today-panel p,
+.attraction-card p,
+.region-brief p,
+.drive-leg p,
+.reservation-card p,
+.kit-card p {
+  color: var(--muted);
+}
+
+.detail-stack {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.info-line {
+  display: grid;
+  grid-template-columns: 18px 82px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.info-line span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.info-line strong {
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.drive-card {
+  border-radius: 8px;
+  padding: 16px;
+  background: #17241f;
+  color: #fff9ec;
+}
+
+.drive-card p {
+  color: rgba(255, 249, 236, 0.72);
+}
+
+.drive-card a,
+.reservation-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+  color: inherit;
+}
+
+.quickbar,
+.tool-tabs {
+  gap: 12px;
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.tool-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.quick-action,
+.tool-tab {
+  min-width: 230px;
+  flex: 1;
+  border-radius: 8px;
+  min-height: 76px;
+  padding: 0 18px;
+  gap: 12px;
+  cursor: pointer;
+  color: var(--ink);
+  text-align: left;
+}
+
+.tool-tab {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  background: rgba(255, 250, 240, 0.72);
+}
+
+.tool-tab.active {
+  border-color: rgba(15, 111, 134, 0.38);
+  background: #fffaf0;
+  box-shadow: inset 0 3px 0 var(--blue), var(--shadow);
+}
+
+.quick-action span {
+  display: grid;
+  flex: 1;
+}
+
+.quick-action small,
+.tool-tab small {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.workspace {
+  padding: 24px;
+}
+
+.workspace-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.filters {
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.search-field input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  width: min(260px, 46vw);
+}
+
+.toggle.active {
+  background: rgba(47, 111, 78, 0.14);
+  border-color: rgba(47, 111, 78, 0.36);
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 18px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.attraction-card,
+.region-brief,
+.drive-leg,
+.reservation-card,
+.kit-card {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.attraction-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #d8cab2;
+}
+
+.card-body,
+.region-brief,
+.drive-leg,
+.reservation-card,
+.kit-card {
+  padding: 16px;
+}
+
+.card-meta,
+.status-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.access {
+  border-radius: 999px;
+  padding: 4px 8px;
+  color: #fff9ec;
+  background: var(--blue);
+}
+
+.access.excellent,
+.access.good {
+  background: var(--green);
+}
+
+.access.moderate {
+  background: var(--terracotta);
+}
+
+.tag-row,
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tag-row span {
+  border-radius: 999px;
+  background: rgba(15, 111, 134, 0.09);
+  color: #194c57;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.link-row a,
+.kit-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.45);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.region-sidebar {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.region-brief .mini-label {
+  color: var(--terracotta);
+}
+
+.suggestions {
+  display: grid;
+  gap: 11px;
+  margin-top: 14px;
+}
+
+.suggestions div {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 8px;
+}
+
+.suggestions small {
+  display: block;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.drive-layout,
+.reservation-grid,
+.offline-layout,
+.calendar-view,
+.calendar-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.calendar-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.calendar-panel .calendar-intro {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.calendar-intro h3 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.calendar-intro .mini-label {
+  color: var(--terracotta);
+}
+
+.calendar-intro p {
+  max-width: 760px;
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.calendar-legend span,
+.calendar-tags em {
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 0.74rem;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.calendar-legend .travel,
+.calendar-tags em:first-child {
+  background: rgba(15, 111, 134, 0.12);
+  color: #145b6a;
+}
+
+.calendar-legend .booking {
+  background: rgba(184, 89, 63, 0.14);
+  color: #954932;
+}
+
+.calendar-legend .easy {
+  background: rgba(47, 111, 78, 0.14);
+  color: #295e43;
+}
+
+.calendar-legend .split {
+  background: rgba(23, 36, 31, 0.12);
+  color: var(--ink);
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.weekday {
+  padding: 8px 10px;
+  color: var(--muted);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}
+
+.calendar-cell {
+  min-height: 172px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  text-align: left;
+  color: var(--ink);
+  background: rgba(255, 250, 240, 0.62);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.calendar-cell.empty {
+  cursor: default;
+  background: rgba(255, 255, 255, 0.24);
+  box-shadow: none;
+}
+
+.calendar-cell.selected {
+  outline: 3px solid rgba(15, 111, 134, 0.34);
+  background: #fffaf0;
+}
+
+.calendar-cell.has-drive {
+  border-color: rgba(15, 111, 134, 0.36);
+}
+
+.calendar-cell.needs-booking {
+  box-shadow: inset 0 4px 0 rgba(184, 89, 63, 0.56);
+}
+
+.calendar-cell.group-split {
+  box-shadow: inset 0 4px 0 rgba(23, 36, 31, 0.7);
+}
+
+.date-num {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(23, 36, 31, 0.09);
+  font-weight: 900;
+}
+
+.calendar-place {
+  color: var(--terracotta);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 900;
+}
+
+.calendar-cell strong {
+  line-height: 1.13;
+  font-size: 0.92rem;
+}
+
+.calendar-cell small {
+  color: var(--muted);
+  line-height: 1.35;
+  font-size: 0.76rem;
+}
+
+.calendar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+}
+
+.calendar-cell.needs-booking .calendar-tags em:nth-child(2),
+.calendar-cell:not(.has-drive).needs-booking .calendar-tags em:first-child {
+  background: rgba(184, 89, 63, 0.14);
+  color: #954932;
+}
+
+.calendar-sights {
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.25;
+  border-top: 1px solid var(--line);
+  padding-top: 7px;
+}
+
+.region-furstenfeld { background: linear-gradient(180deg, rgba(213, 198, 168, 0.48), rgba(255, 250, 240, 0.76)); }
+.region-ljubljana { background: linear-gradient(180deg, rgba(47, 111, 78, 0.12), rgba(255, 250, 240, 0.76)); }
+.region-croatia { background: linear-gradient(180deg, rgba(15, 111, 134, 0.14), rgba(255, 250, 240, 0.78)); }
+.region-graz { background: linear-gradient(180deg, rgba(184, 89, 63, 0.13), rgba(255, 250, 240, 0.76)); }
+.region-berlin { background: linear-gradient(180deg, rgba(23, 36, 31, 0.11), rgba(255, 250, 240, 0.78)); }
+
+.drive-layout {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.drive-leg {
+  display: grid;
+  gap: 14px;
+}
+
+.drive-map-preview,
+.calendar-map-thumb,
+.detail-map-preview {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(15, 111, 134, 0.22);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(15, 111, 134, 0.12), rgba(184, 89, 63, 0.1)),
+    #e6ddca;
+}
+
+.drive-map-preview iframe,
+.calendar-map-thumb iframe,
+.detail-map-preview iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.drive-map-preview {
+  aspect-ratio: 16 / 8;
+  min-height: 210px;
+}
+
+.detail-map-preview {
+  aspect-ratio: 16 / 9;
+  min-height: 180px;
+  margin-top: 10px;
+}
+
+.calendar-map-thumb {
+  aspect-ratio: 16 / 7;
+  min-height: 56px;
+  margin: 2px 0 1px;
+  pointer-events: none;
+}
+
+.drive-card.quiet {
+  background: rgba(23, 36, 31, 0.08);
+  color: var(--ink);
+}
+
+.drive-card.quiet p {
+  color: var(--muted);
+}
+
+.calendar-map-thumb::after {
+  content: "Route preview";
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  border-radius: 999px;
+  padding: 4px 7px;
+  background: rgba(23, 36, 31, 0.82);
+  color: #fff9ec;
+  font-size: 0.68rem;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.drive-tools {
+  display: grid;
+  gap: 0;
+}
+
+.reservation-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.reservation-card.high {
+  border-color: rgba(184, 89, 63, 0.44);
+}
+
+.reservation-card.medium {
+  border-color: rgba(15, 111, 134, 0.26);
+}
+
+.status-line {
+  justify-content: flex-start;
+  color: var(--green);
+}
+
+.offline-layout {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kit-card.wide {
+  grid-column: span 1;
+}
+
+.kit-list,
+.private-list {
+  display: grid;
+  gap: 10px;
+}
+
+.kit-list a {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.kit-list small {
+  display: block;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.private-list {
+  margin-top: 16px;
+}
+
+.private-list div {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.private-list span,
+.private-list strong {
+  display: block;
+}
+
+.private-list span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.private-list strong {
+  margin-top: 3px;
+  line-height: 1.35;
+}
+
+.footer-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 18px 2px 4px;
+}
+
+@media (max-width: 1240px) {
+  .hero-grid,
+  .planner-grid,
+  .guide-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .selected-day-card {
+    position: static;
+  }
+
+  .day-rail {
+    order: 2;
+  }
+
+  .today-panel {
+    order: 3;
+  }
+
+  .day-list {
+    grid-template-columns: repeat(4, minmax(190px, 1fr));
+    max-height: none;
+    overflow-x: auto;
+  }
+
+  .route-map {
+    inset: auto 28px 28px 28px;
+    height: 260px;
+  }
+
+  .atlas-copy {
+    width: min(620px, 100%);
+    padding-bottom: 290px;
+  }
+
+  .cards-grid,
+  .reservation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .month-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .topbar,
+  .workspace-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .top-actions,
+  .filters {
+    justify-content: stretch;
+  }
+
+  .icon-button,
+  .toggle,
+  .search-field {
+    flex: 1;
+  }
+
+  .hero-grid {
+    min-height: 0;
+  }
+
+  .tool-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .atlas-panel {
+    min-height: 660px;
+    padding: 24px;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  .route-map {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .map-card {
+    width: 150px;
+    right: 12px;
+  }
+
+  .day-list,
+  .cards-grid,
+  .drive-layout,
+  .reservation-grid,
+  .offline-layout,
+  .month-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-intro {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .weekday,
+  .calendar-cell.empty {
+    display: none;
+  }
+
+  .calendar-cell {
+    min-height: 0;
+  }
+
+  .calendar-map-thumb {
+    min-height: 120px;
+  }
+
+  .quick-action {
+    min-width: 220px;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+(() => {
+const img = (id, q = 80) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=${q}`;
+
+const regions = [
+  {
+    id: "furstenfeld",
+    short: "AT",
+    name: "Furstenfeld & Vulkanland",
+    dates: "June 5-7",
+    base: "Ilz / Reigersberg",
+    description: "Arrival recovery, Styrian wine country, Zotter chocolate, and the European Street Food Festival.",
+    suggestions: [
+      { title: "Therme Loipersdorf", note: "Easy-access spa backup if weather turns." },
+      { title: "Riegersburg Castle", note: "Lift access, falconry, and strong views." },
+      { title: "Gesamtsteirische Vinothek", note: "Walk-in way to sample the region's wines." }
+    ]
+  },
+  {
+    id: "ljubljana",
+    short: "SI",
+    name: "Ljubljana, Bled & Karst",
+    dates: "June 7-12",
+    base: "Ljubljana Old Town",
+    description: "Riverfront city base with day trips to Lake Bled, Postojna Cave, Predjama Castle, and possibly Piran.",
+    suggestions: [
+      { title: "Kavalir shuttle", note: "Free electric shuttle for the pedestrian center." },
+      { title: "Piran option", note: "Flat, compact coastal town for a lower-effort day." },
+      { title: "Ljubljana Festival", note: "Check June programming for Križanke evenings." }
+    ]
+  },
+  {
+    id: "croatia",
+    short: "HR",
+    name: "Trogir, Split, Hvar & Krka",
+    dates: "June 12-19",
+    base: "Trogir villa",
+    description: "Adriatic week with a private boat day, Split palace days, Krka waterfalls, beach time, and market cooking.",
+    suggestions: [
+      { title: "Bura Line ferry", note: "Scenic Trogir-Split option that gives the driver a rest." },
+      { title: "Omis canyon", note: "Optional younger-member adventure day." },
+      { title: "Labadusa Beach", note: "Upscale turquoise-water beach club backup." }
+    ]
+  },
+  {
+    id: "graz",
+    short: "GZ",
+    name: "Graz & Vienna Split",
+    dates: "June 19-21",
+    base: "Graz city center",
+    description: "Long return drive via Zagreb, a full Graz day, then car return and group split at Vienna.",
+    suggestions: [
+      { title: "Zagreb midpoint", note: "Lunch at La Struk and a quick funicular ride." },
+      { title: "Schlossberg elevator", note: "Best Clock Tower access for Mary." },
+      { title: "Joanneum pass", note: "Good value if Kunsthaus and Armory both happen." }
+    ]
+  },
+  {
+    id: "berlin",
+    short: "DE",
+    name: "Berlin & Potsdam",
+    dates: "June 21-26",
+    base: "Friedrichshain",
+    description: "Steve, Alex, and Sammie continue to Berlin for landmarks, Museum Island, Potsdam, family time, and Prenzlauer Berg.",
+    suggestions: [
+      { title: "Reichstag at golden hour", note: "Free, but registration is essential." },
+      { title: "Sanssouci timed entry", note: "Book the palace slot before arranging the day." },
+      { title: "Prater Garten", note: "Classic relaxed Berlin evening." }
+    ]
+  }
+];
+
+const days = [
+  { id: "d1", day: 1, date: "2026-06-04", location: "Travel", title: "Fly DTW to Vienna", regionId: "furstenfeld", summary: "Overnight flight to Vienna starts the trip.", details: "Keep passports, medications, chargers, and the printed car rental details in carry-on bags.", accessibility: "Airport transfer day; keep walking minimal.", bookingNote: "Flights still need final booking.", mapUrl: "https://www.google.com/maps/search/Vienna+International+Airport" },
+  { id: "d2", day: 2, date: "2026-06-05", location: "VIE to Ilz", title: "Arrive Vienna, drive to Vulkanland", regionId: "furstenfeld", summary: "Pick up the Mercedes Vito, buy the Austrian vignette, stop in Graz, then settle into the countryside base.", details: "Arrive VIE around 8:40 AM, pick up SIXT van at P4, breakfast stop in Graz, dinner at Beim Borckenstein.", accessibility: "Use Graz elevator/short walk; arrival day should stay gentle.", bookingNote: "Buy physical Austrian 10-day vignette at airport OMV.", mapUrl: "https://www.google.com/maps/dir/Vienna+International+Airport/Ilz,+Austria" },
+  { id: "d3", day: 3, date: "2026-06-06", location: "Furstenfeld", title: "Zotter and street food festival", regionId: "furstenfeld", summary: "Chocolate factory in the morning, then the European Street Food Festival on Hauptplatz.", details: "Zotter is a 25 minute drive and should be booked ahead. Festival runs Saturday 11 AM-10 PM.", accessibility: "Factory and festival are both good flat options.", bookingNote: "Zotter online reservation recommended.", mapUrl: "https://www.google.com/maps/dir/Ilz,+Austria/Zotter+Schokolade/The+Hauptplatz+Furstenfeld" },
+  { id: "d4", day: 4, date: "2026-06-07", location: "Ilz to Ljubljana", title: "Wine country, then Ljubljana", regionId: "ljubljana", summary: "Morning winery option, Slovenia e-vignette before border, then Ljubljana arrival and riverfront dinner.", details: "Possible Ptuj stop on the way. Park at PH Kapitelj and walk to the riverfront apartments.", accessibility: "Ljubljana Old Town is flat; apartment stairs are the main concern.", bookingNote: "Buy Slovenia e-vignette before crossing the border.", mapUrl: "https://www.google.com/maps/dir/Ilz,+Austria/Ljubljana,+Slovenia" },
+  { id: "d5", day: 5, date: "2026-06-08", location: "Ljubljana", title: "Market, castle, Old Town", regionId: "ljubljana", summary: "Central Market, funicular to Ljubljana Castle, Klobasarna lunch, Old Town walk, dinner at Julija.", details: "Use the Kavalir electric shuttle for Mary in the pedestrian zone.", accessibility: "Good with funicular and Kavalir shuttle.", bookingNote: "Reserve Julija ahead.", mapUrl: "https://www.google.com/maps/search/Ljubljana+Castle+Central+Market+Julija" },
+  { id: "d6", day: 6, date: "2026-06-09", location: "Lake Bled", title: "Lake Bled day trip", regionId: "ljubljana", summary: "Bled Castle, pletna boat, lake walk, and original cream cake at Kavarna Park.", details: "Depart 8:30 AM. Vintgar Gorge can be a split-group option for younger members.", accessibility: "Castle parking helps; island church stairs are optional.", bookingNote: "Bring cash for pletna boat.", mapUrl: "https://www.google.com/maps/dir/Ljubljana/Lake+Bled" },
+  { id: "d7", day: 7, date: "2026-06-10", location: "Postojna", title: "Postojna Cave and Predjama Castle", regionId: "ljubljana", summary: "Karst day with the cliffside castle and the cave train/walk.", details: "Bring jackets for 8-10 C cave temperature. Combo tickets usually make sense.", accessibility: "Cave train helps; castle has steps.", bookingNote: "Book Postojna tickets online in advance.", mapUrl: "https://www.google.com/maps/dir/Ljubljana/Predjama+Castle/Postojna+Cave" },
+  { id: "d8", day: 8, date: "2026-06-11", location: "Piran or Ljubljana", title: "Coast or flexible city day", regionId: "ljubljana", summary: "Choose Piran coastal trip or keep the day open for Ljubljana and festival programming.", details: "Piran is compact and beautiful; Ljubljana free day keeps energy in reserve before Croatia drive.", accessibility: "Piran seafront is flat; Metelkova is more uneven.", bookingNote: "Check Ljubljana Festival schedule.", mapUrl: "https://www.google.com/maps/dir/Ljubljana/Piran,+Slovenia" },
+  { id: "d9", day: 9, date: "2026-06-12", location: "Ljubljana to Trogir", title: "Longest drive to the Adriatic", regionId: "croatia", summary: "Market provisions, then drive to Trogir with one real stop at Zadar or Sibenik.", details: "Expect 7-8 hours door to door. Dinner at Don Dino after settling into the villa.", accessibility: "Pick one flat lunch stop; avoid overpacking the drive.", bookingNote: "Reserve Don Dino.", mapUrl: "https://www.google.com/maps/dir/Ljubljana/Trogir,+Croatia" },
+  { id: "d10", day: 10, date: "2026-06-13", location: "Trogir Islands", title: "Private boat charter", regionId: "croatia", summary: "Blue Lagoon, Hvar lunch at Dalmatino, and Pakleni Islands swim stops.", details: "Depart around 8:30 AM and return by 5-6 PM.", accessibility: "Boat boarding and swim stops may be moderate; keep shade and water available.", bookingNote: "Book charter and reserve Dalmatino ahead.", mapUrl: "https://www.google.com/maps/search/Trogir+Blue+Lagoon+Hvar+Pakleni+Islands" },
+  { id: "d11", day: 11, date: "2026-06-14", location: "Split", title: "Split Day 1", regionId: "croatia", summary: "Diocletian's Palace, cellars, Cathedral, and Riva promenade.", details: "Consider Bura Line ferry if schedule works, or drive and park at Firule Garage.", accessibility: "Riva and palace cellars have the easiest level access.", bookingNote: "Check ferry schedule if using Bura Line.", mapUrl: "https://www.google.com/maps/dir/Trogir/Split,+Croatia" },
+  { id: "d12", day: 12, date: "2026-06-15", location: "Krka / Sibenik", title: "Krka waterfalls and Sibenik", regionId: "croatia", summary: "Skradinski Buk boardwalks and Sibenik cathedral, timed to avoid the hottest crowd window.", details: "Arrive early or after 3 PM. Swimming is banned at Skradinski Buk.", accessibility: "Boardwalk route is largely flat; pace gently.", bookingNote: "Check Krka ticket windows.", mapUrl: "https://www.google.com/maps/dir/Trogir/Krka+National+Park/Sibenik" },
+  { id: "d13", day: 13, date: "2026-06-16", location: "Trogir", title: "Beach and villa day", regionId: "croatia", summary: "Okrug Gornji/Copacabana beach, Trogir market, and villa cooking.", details: "Water shoes matter on pebble beaches and around sea urchins.", accessibility: "Good beach facilities; choose shade and short walks.", bookingNote: "No major booking required.", mapUrl: "https://www.google.com/maps/search/Okrug+Gornji+Copacabana+Beach+Trogir" },
+  { id: "d14", day: 14, date: "2026-06-17", location: "Split", title: "Split Day 2", regionId: "croatia", summary: "Salona ruins, Klis Fortress, optional Marjan Hill, dinner at Konoba Fetivi.", details: "Mary can relax at the Riva while younger travelers do Marjan.", accessibility: "Salona is good; Klis and Marjan are harder.", bookingNote: "Reserve Konoba Fetivi.", mapUrl: "https://www.google.com/maps/dir/Trogir/Salona/Klis+Fortress/Split" },
+  { id: "d15", day: 15, date: "2026-06-18", location: "Trogir", title: "Relax day or Omis option", regionId: "croatia", summary: "Beach/villa reset or optional Cetina canyon day, with ZOI Split as the special dinner option.", details: "Labadusa Beach is a strong turquoise-water backup.", accessibility: "Keep this flexible based on heat and energy.", bookingNote: "Reserve ZOI if doing Split dinner.", mapUrl: "https://www.google.com/maps/dir/Trogir/Omis,+Croatia" },
+  { id: "d16", day: 16, date: "2026-06-19", location: "Trogir to Graz", title: "Drive north via Zagreb", regionId: "graz", summary: "Long return drive with a Zagreb lunch/sightseeing stop, then dinner at Der Steirer.", details: "Use Zagreb as the natural midpoint; continue to Graz after lunch.", accessibility: "Zagreb center can be a compact flat loop.", bookingNote: "Reserve Der Steirer.", mapUrl: "https://www.google.com/maps/dir/Trogir/Zagreb/Graz" },
+  { id: "d17", day: 17, date: "2026-06-20", location: "Graz", title: "Graz full day", regionId: "graz", summary: "Market, Schlossberg elevator/funicular, Armory, Kunsthaus, Glockenspiel, and dinner at Dreizehn.", details: "Schlossberg slide is for younger travelers; Mary should use elevator/funicular.", accessibility: "Excellent with elevator and transit choices.", bookingNote: "Reserve Dreizehn by Gauster.", mapUrl: "https://www.google.com/maps/search/Schlossberg+Landeszeughaus+Kunsthaus+Graz" },
+  { id: "d18", day: 18, date: "2026-06-21", location: "Vienna / Berlin split", title: "Return van and split the group", regionId: "graz", summary: "Drive Graz to VIE, return SIXT, Mary/Alison train to Krakow, Steve/Alex/Sammie fly to Berlin.", details: "Book afternoon VIE to BER flight for buffer after car return.", accessibility: "Protect transfer time from VIE to Wien Hbf for the 12:10 train.", bookingNote: "Return SIXT at VIE Car Park P4.", mapUrl: "https://www.google.com/maps/dir/Graz/Vienna+International+Airport" },
+  { id: "d19", day: 19, date: "2026-06-22", location: "Berlin", title: "Berlin landmarks day", regionId: "berlin", summary: "Brandenburg Gate, Reichstag Dome, Holocaust Memorial, Checkpoint Charlie, Topography of Terror.", details: "Register Reichstag weeks ahead. Keep the day transit-based, not car-based.", accessibility: "City sidewalks/transit; plan cafe breaks.", bookingNote: "Reichstag Dome registration required.", mapUrl: "https://www.google.com/maps/search/Brandenburg+Gate+Reichstag+Holocaust+Memorial+Checkpoint+Charlie" },
+  { id: "d20", day: 20, date: "2026-06-23", location: "Berlin", title: "Museum Island and Wall history", regionId: "berlin", summary: "Museum Island, East Side Gallery, and Berlin Wall Memorial.", details: "Check Pergamon closure status before buying a Museum Island day pass.", accessibility: "Museums are manageable; East Side Gallery is a long outdoor walk.", bookingNote: "Check Museum Island tickets/status.", mapUrl: "https://www.google.com/maps/search/Museum+Island+East+Side+Gallery+Berlin+Wall+Memorial" },
+  { id: "d21", day: 21, date: "2026-06-24", location: "Potsdam", title: "Sanssouci and Potsdam", regionId: "berlin", summary: "S-Bahn to Potsdam, timed Sanssouci Palace entry, gardens, lunch at Drachenhaus, Dutch Quarter.", details: "Book the palace slot first, then shape the rest of the day around it.", accessibility: "Park is large; prioritize palace, terraces view, and lunch.", bookingNote: "Sanssouci timed ticket required.", mapUrl: "https://www.google.com/maps/dir/Berlin+Hauptbahnhof/Sanssouci+Palace/Potsdam+Dutch+Quarter" },
+  { id: "d22", day: 22, date: "2026-06-25", location: "Berlin", title: "Family and Prenzlauer Berg", regionId: "berlin", summary: "Flexible family visit day with Prenzlauer Berg cafes and Clarchens Ballhaus dinner option.", details: "Use this as a softer day before flying home.", accessibility: "Neighborhood strolling with frequent stops.", bookingNote: "Reserve Clarchens/Luna D'Oro if desired.", mapUrl: "https://www.google.com/maps/search/Prenzlauer+Berg+Clarchens+Ballhaus+Berlin" },
+  { id: "d23", day: 23, date: "2026-06-26", location: "Berlin to DTW", title: "Fly home", regionId: "berlin", summary: "BER to DTW with connection, likely via Frankfurt.", details: "Allow time from Friedrichshain to BER and keep passports/medications accessible.", accessibility: "Airport transfer day.", bookingNote: "Flights still need final booking.", mapUrl: "https://www.google.com/maps/dir/Friedrichshain,+Berlin/Berlin+Brandenburg+Airport" }
+];
+
+const drivingLegs = [
+  { dayId: "d2", date: "2026-06-05", from: "VIE Airport", to: "Ilz", distance: "165 km", duration: "1h45 drive", recommended: "3-3.5 hrs with Graz breakfast stop", fuel: "Diesel B7 / black pump", tolls: "Austria 10-day vignette", stop: "Graz Hauptplatz", mapUrl: "https://www.google.com/maps/dir/Vienna+International+Airport/Ilz,+Austria", mapEmbedUrl: "https://www.google.com/maps?q=Vienna+International+Airport+to+Ilz+Austria+via+Graz&output=embed", nearbyFoodUrl: "https://www.google.com/maps/search/restaurants+near+Graz+Hauptplatz", nearbyFuelUrl: "https://www.google.com/maps/search/diesel+near+Vienna+Airport" },
+  { dayId: "d4", date: "2026-06-07", from: "Ilz", to: "Ljubljana", distance: "200 km", duration: "2h25 drive", recommended: "3.5-4 hrs with Ptuj stop", fuel: "Fill before border if convenient", tolls: "Buy Slovenia e-vignette before border", stop: "Ptuj Old Town", mapUrl: "https://www.google.com/maps/dir/Ilz,+Austria/Ljubljana", mapEmbedUrl: "https://www.google.com/maps?q=Ilz+Austria+to+Ljubljana+via+Ptuj&output=embed", nearbyFoodUrl: "https://www.google.com/maps/search/restaurants+near+Ptuj", nearbyFuelUrl: "https://www.google.com/maps/search/diesel+near+Spielfeld+border" },
+  { dayId: "d9", date: "2026-06-12", from: "Ljubljana", to: "Trogir", distance: "438 km", duration: "5h drive", recommended: "7-8 hrs with Zadar or Sibenik stop", fuel: "Diesel; use INA in Croatia", tolls: "Croatia ticket tolls, about EUR36", stop: "Zadar Sea Organ or Sibenik", mapUrl: "https://www.google.com/maps/dir/Ljubljana/Trogir", mapEmbedUrl: "https://www.google.com/maps?q=Ljubljana+to+Trogir+via+Zadar+Sibenik&output=embed", nearbyFoodUrl: "https://www.google.com/maps/search/restaurants+near+Zadar+Old+Town", nearbyFuelUrl: "https://www.google.com/maps/search/diesel+near+Zagreb+A1" },
+  { dayId: "d16", date: "2026-06-19", from: "Trogir", to: "Graz", distance: "574 km", duration: "5h15 drive", recommended: "7.5-8.5 hrs with Zagreb lunch", fuel: "Fill in Austria when possible", tolls: "Croatia tolls + Slovenia/Austria motorway rules", stop: "Zagreb Lower Town", mapUrl: "https://www.google.com/maps/dir/Trogir/Zagreb/Graz", mapEmbedUrl: "https://www.google.com/maps?q=Trogir+to+Graz+via+Zagreb&output=embed", nearbyFoodUrl: "https://www.google.com/maps/search/restaurants+near+Ban+Jelacic+Square+Zagreb", nearbyFuelUrl: "https://www.google.com/maps/search/diesel+near+Zagreb" },
+  { dayId: "d18", date: "2026-06-21", from: "Graz", to: "VIE Airport", distance: "200 km", duration: "2h drive", recommended: "Depart 7-8 AM for car return and group split", fuel: "Return rental per SIXT fuel policy", tolls: "Austria motorway", stop: "VIE Car Park P4", mapUrl: "https://www.google.com/maps/dir/Graz/Vienna+International+Airport", mapEmbedUrl: "https://www.google.com/maps?q=Graz+to+Vienna+International+Airport&output=embed", nearbyFoodUrl: "https://www.google.com/maps/search/breakfast+near+Vienna+Airport", nearbyFuelUrl: "https://www.google.com/maps/search/diesel+near+Vienna+Airport" }
+];
+
+const attractions = [
+  { name: "Zotter Chocolate Experience World", region: "Furstenfeld", regionId: "furstenfeld", dayIds: ["d3"], accessibility: "Good", image: img("photo-1606313564200-e75d5e30476c"), tags: ["Book ahead", "Family", "Indoor"], summary: "Self-paced chocolate factory tour with extensive tastings and a family connection through Uncle Brian's chocolate.", links: [{ label: "Official tickets", url: "https://www.zotter.at/en/zotter-experience-world" }, { label: "Map", url: "https://www.google.com/maps/search/Zotter+Chocolate+Factory" }] },
+  { name: "European Street Food Festival", region: "Furstenfeld", regionId: "furstenfeld", dayIds: ["d3", "d4"], accessibility: "Excellent", image: img("photo-1555396273-367ea4eb4db5"), tags: ["Flat", "Food", "Festival"], summary: "Hauptplatz festival with food trucks, international cuisine, and easy access.", links: [{ label: "Festival info", url: "https://www.streetfood-festival.eu/" }, { label: "Map", url: "https://www.google.com/maps/search/Hauptplatz+Furstenfeld" }] },
+  { name: "Ljubljana Castle and Funicular", region: "Ljubljana", regionId: "ljubljana", dayIds: ["d5"], accessibility: "Good", image: img("photo-1518985383898-4d070b5ce3d3"), tags: ["Official link", "Views", "Funicular"], summary: "Castle, viewing tower, museums, and a funicular that makes the hill manageable.", links: [{ label: "Official tickets", url: "https://www.ljubljanskigrad.si/en/tickets/" }, { label: "Map", url: "https://www.google.com/maps/search/Ljubljana+Castle" }] },
+  { name: "Lake Bled", region: "Slovenia", regionId: "ljubljana", dayIds: ["d6"], accessibility: "Good", image: img("photo-1500530855697-b586d89ba3ee"), tags: ["Day trip", "Views", "Cream cake"], summary: "Castle views, pletna boat, lakeside walk, and the original Bled cream cake.", links: [{ label: "Bled tourism", url: "https://www.bled.si/en/" }, { label: "Map", url: "https://www.google.com/maps/search/Lake+Bled" }] },
+  { name: "Postojna Cave", region: "Slovenia", regionId: "ljubljana", dayIds: ["d7"], accessibility: "Good", image: img("photo-1506744038136-46273834b3fb"), tags: ["Book ahead", "Jacket", "Cave train"], summary: "Underground train plus cave walk; bring a jacket for 8-10 C conditions.", links: [{ label: "Official tickets", url: "https://www.postojnska-jama.eu/en/information/tickets/" }, { label: "Map", url: "https://www.google.com/maps/search/Postojna+Cave" }] },
+  { name: "Piran", region: "Slovenia Coast", regionId: "ljubljana", dayIds: ["d8"], accessibility: "Excellent", image: img("photo-1514890547357-a9ee288728e0"), tags: ["Optional", "Coastal", "Flat"], summary: "Compact Venetian coastal town with seafood, Tartini Square, and a low-effort seafront loop.", links: [{ label: "Tourism", url: "https://www.portoroz.si/en/experience/piran" }, { label: "Map", url: "https://www.google.com/maps/search/Piran+Slovenia" }] },
+  { name: "Trogir Old Town", region: "Croatia", regionId: "croatia", dayIds: ["d9", "d13"], accessibility: "Good", image: img("photo-1500534314209-a25ddb2bd429"), tags: ["UNESCO", "Evening", "Walk"], summary: "Venetian lanes, waterfront, Kamerlengo Fortress, and St. Lawrence Cathedral.", links: [{ label: "UNESCO", url: "https://whc.unesco.org/en/list/810/" }, { label: "Map", url: "https://www.google.com/maps/search/Trogir+Old+Town" }] },
+  { name: "Blue Lagoon, Hvar and Pakleni Islands", region: "Croatia", regionId: "croatia", dayIds: ["d10"], accessibility: "Moderate", image: img("photo-1507525428034-b723cf961d3e"), tags: ["Book charter", "Boat", "Swim"], summary: "Private speedboat day from Trogir with swim stops and Hvar lunch.", links: [{ label: "Trogir Travel", url: "https://www.trogir-travel.agency/" }, { label: "Map", url: "https://www.google.com/maps/search/Pakleni+Islands" }] },
+  { name: "Diocletian's Palace and Split Riva", region: "Croatia", regionId: "croatia", dayIds: ["d11", "d14"], accessibility: "Good", image: img("photo-1555990538-c48f7d110dd0"), tags: ["UNESCO", "Flat route", "Ferry option"], summary: "Roman palace core, cellars, cathedral, and a wide waterfront promenade for breaks.", links: [{ label: "Split tourism", url: "https://visitsplit.com/" }, { label: "Bura Line", url: "https://www.buraline.com/" }] },
+  { name: "Krka National Park", region: "Croatia", regionId: "croatia", dayIds: ["d12"], accessibility: "Good", image: img("photo-1501785888041-af3ef285b470"), tags: ["Official link", "Boardwalk", "Waterfalls"], summary: "Skradinski Buk cascades and largely flat boardwalks, best early or after 3 PM.", links: [{ label: "Official park", url: "https://www.np-krka.hr/en_US/" }, { label: "Map", url: "https://www.google.com/maps/search/Krka+National+Park" }] },
+  { name: "Graz Schlossberg", region: "Graz", regionId: "graz", dayIds: ["d17"], accessibility: "Excellent", image: img("photo-1523906834658-6e24ef2386f9"), tags: ["Elevator", "Views", "Slide"], summary: "Clock Tower views by elevator or funicular, with the slide as a separate younger-member thrill.", links: [{ label: "Graz tourism", url: "https://www.graztourismus.at/en" }, { label: "Map", url: "https://www.google.com/maps/search/Schlossberg+Graz" }] },
+  { name: "Reichstag Dome", region: "Berlin", regionId: "berlin", dayIds: ["d19"], accessibility: "Good", image: img("photo-1560969184-10fe8719e047"), tags: ["Register", "Free", "Views"], summary: "Free dome visit with advance registration, ideal at golden hour if slots exist.", links: [{ label: "Official registration", url: "https://www.bundestag.de/en/visittheBundestag/dome/registration-245686" }, { label: "Map", url: "https://www.google.com/maps/search/Reichstag+Building" }] },
+  { name: "Museum Island and Berlin Wall Memorial", region: "Berlin", regionId: "berlin", dayIds: ["d20"], accessibility: "Good", image: img("photo-1587330979470-3016b6702d89"), tags: ["Museums", "History", "Outdoor"], summary: "UNESCO museums paired with East Side Gallery and the most authentic preserved Wall site.", links: [{ label: "Museum Island", url: "https://www.smb.museum/en/museums-institutions/museumsinsel-berlin/home/" }, { label: "Wall Memorial", url: "https://www.berliner-mauer-gedenkstaette.de/en/" }] },
+  { name: "Sanssouci Palace", region: "Potsdam", regionId: "berlin", dayIds: ["d21"], accessibility: "Good", image: img("photo-1552832230-c0197dd311b5"), tags: ["Timed entry", "Gardens", "Day trip"], summary: "Frederick the Great's summer palace and expansive gardens; book timed entry first.", links: [{ label: "Official palace", url: "https://www.spsg.de/en/palaces-gardens/object/sanssouci-palace/" }, { label: "Map", url: "https://www.google.com/maps/search/Sanssouci+Palace" }] }
+];
+
+const checklist = [
+  { title: "Reichstag Dome", date: "Jun 22", priority: "High", status: "Needs booking", note: "Free, but registration should be completed weeks ahead.", url: "https://www.bundestag.de/en/visittheBundestag/dome/registration-245686" },
+  { title: "Sanssouci Palace", date: "Jun 24", priority: "High", status: "Needs booking", note: "Timed entry shapes the Potsdam day.", url: "https://www.spsg.de/en/palaces-gardens/object/sanssouci-palace/" },
+  { title: "Postojna Cave", date: "Jun 10", priority: "High", status: "Needs booking", note: "Peak season tours can fill; combo with Predjama is likely useful.", url: "https://www.postojnska-jama.eu/en/information/tickets/" },
+  { title: "Boat charter from Trogir", date: "Jun 13", priority: "High", status: "Needs booking", note: "Book 4-6 weeks ahead for Blue Lagoon, Hvar, and Pakleni route.", url: "https://www.trogir-travel.agency/" },
+  { title: "Slovenia e-vignette", date: "Before Jun 7 border", priority: "High", status: "Needs purchase", note: "Confirm Vito class before purchase.", url: "https://evinjeta.dars.si/" },
+  { title: "Zotter Chocolate Experience", date: "Jun 6", priority: "Medium", status: "Needs booking", note: "Book Saturday morning tour.", url: "https://www.zotter.at/en/zotter-experience-world" },
+  { title: "Don Dino Trogir", date: "Jun 12", priority: "Medium", status: "Reserve", note: "Arrival dinner after long drive.", url: "https://www.google.com/maps/search/Restaurant+Don+Dino+Trogir" },
+  { title: "Konoba Fetivi", date: "Jun 17", priority: "Medium", status: "Reserve", note: "Closed Sunday; reserve for Split Day 2 dinner.", url: "https://www.google.com/maps/search/Konoba+Fetivi+Split" },
+  { title: "ZOI Split", date: "Jun 18", priority: "Medium", status: "Optional reserve", note: "Open Thu-Sun; special dinner if energy is good.", url: "https://zoi.hr/" },
+  { title: "Gourmetheuriger Edelbauer", date: "Jun 7", priority: "Medium", status: "Reserve", note: "Special Styrian wine-country dinner.", url: "https://www.google.com/maps/search/Gourmetheuriger+Edelbauer" }
+];
+
+const emergencyLinks = [
+  { label: "European emergency number", note: "112 works across EU countries.", url: "tel:112" },
+  { label: "Slovenia e-vignette", note: "Buy before crossing into Slovenia.", url: "https://evinjeta.dars.si/" },
+  { label: "ASFINAG Austria", note: "Vignette and road information.", url: "https://www.asfinag.at/en/" },
+  { label: "Google offline maps", note: "Download Austria, Slovenia, Croatia, Germany.", url: "https://support.google.com/maps/answer/6291838" },
+  { label: "Trip calendar file", note: "Import into Google Calendar if direct sync is unavailable.", url: "/Central_Europe_Family_Trip_2026.ics" }
+];
+
+const privateDetails = [];
+
+window.tripData = {
+  attractions,
+  checklist,
+  days,
+  drivingLegs,
+  emergencyLinks,
+  privateDetails,
+  regions
+};
+})();
+
+</script>
+<script>
+(() => {
+const { attractions, checklist, days, drivingLegs, emergencyLinks, privateDetails, regions } = window.tripData;
+
+const state = {
+  selectedDayId: "d2",
+  activeView: "guide",
+  maryFriendly: false,
+  showPrivate: false,
+  query: ""
+};
+
+const dayFormat = new Intl.DateTimeFormat("en-US", {
+  weekday: "short",
+  month: "short",
+  day: "numeric"
+});
+
+const icon = {
+  accessibility: "Accessibility",
+  calendar: "Calendar",
+  car: "Drive",
+  map: "Map",
+  private: "Private",
+  search: "Search"
+};
+
+function formatDay(date) {
+  return dayFormat.format(new Date(`${date}T12:00:00`));
+}
+
+function sourceHost(url) {
+  try {
+    return new URL(url, window.location.href).hostname.replace("www.", "");
+  } catch {
+    return "link";
+  }
+}
+
+function selectedDay() {
+  return days.find((day) => day.id === state.selectedDayId) ?? days[0];
+}
+
+function selectedRegion() {
+  return regions.find((region) => region.id === selectedDay().regionId) ?? regions[0];
+}
+
+function setState(patch) {
+  Object.assign(state, patch);
+  render();
+}
+
+function el(tag, className = "", content = "") {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content) node.textContent = content;
+  return node;
+}
+
+function link(href, label, className = "") {
+  const node = el("a", className, label);
+  node.href = href;
+  if (!href.startsWith("/") && !href.startsWith("tel:")) {
+    node.target = "_blank";
+    node.rel = "noreferrer";
+  }
+  return node;
+}
+
+function render() {
+  const app = document.getElementById("root");
+  app.innerHTML = "";
+  const main = el("main", "app-shell");
+  main.append(header(), planner(), toolTabs(), workspace(), footer());
+  app.append(main);
+}
+
+function header() {
+  const node = el("header", "topbar");
+  const brand = link("#overview", "", "brand");
+  brand.setAttribute("aria-label", "Central Europe Family Trip home");
+  brand.innerHTML = `<span class="brand-mark">CE</span><span><strong>Central Europe Family Trip</strong><small>June 4-26, 2026 · Austria · Slovenia · Croatia · Germany</small></span>`;
+
+  const actions = el("nav", "top-actions");
+  actions.setAttribute("aria-label", "Primary");
+  actions.append(
+    button("Start Trip", "icon-button", () => setState({ selectedDayId: "d2", activeView: "guide" })),
+    button("Driving", "icon-button", () => setState({ activeView: "driving" })),
+    button(`${state.showPrivate ? "Hide" : "Show"} ${icon.private}`, "icon-button", () => setState({ showPrivate: !state.showPrivate }))
+  );
+  node.append(brand, actions);
+  return node;
+}
+
+function planner() {
+  const day = selectedDay();
+  const region = selectedRegion();
+  const leg = drivingLegs.find((item) => item.dayId === day.id);
+  const nextDrive = leg ?? drivingLegs.find((item) => item.date >= day.date);
+  const node = el("section", "planner-grid");
+  const calendar = calendarPanel();
+  const detail = el("aside", "selected-day-card");
+  detail.innerHTML = `
+    <div class="panel-title"><span>Day ${day.day}</span><span>${formatDay(day.date)}</span></div>
+    <h1>${day.title}</h1>
+    <p>${day.summary}</p>
+    <div class="detail-stack">
+      ${infoLine("Base", region.base)}
+      ${infoLine("Mary note", day.accessibility)}
+      ${infoLine("Booking", day.bookingNote)}
+    </div>`;
+  if (leg) {
+    const drive = el("div", "drive-card");
+    drive.innerHTML = `<span class="mini-label">Driving today</span><strong>${leg.from} → ${leg.to}</strong><p>${leg.distance} · ${leg.duration} · ${leg.recommended}</p>${mapPreview(leg, "detail-map-preview")}`;
+    detail.append(drive);
+  } else if (nextDrive) {
+    const drive = el("div", "drive-card quiet");
+    drive.innerHTML = `<span class="mini-label">Next Drive</span><strong>${nextDrive.from} → ${nextDrive.to}</strong><p>${nextDrive.distance} · ${nextDrive.duration} · ${nextDrive.recommended}</p>`;
+    detail.append(drive);
+  }
+  const actions = el("div", "hero-actions");
+  actions.append(
+    link(day.mapUrl, "Open Map", "primary-button"),
+    button("Focus Guide", "secondary-button", () => setState({ activeView: "guide" })),
+    button("Driving Mode", "secondary-button", () => setState({ activeView: "driving" }))
+  );
+  detail.append(actions);
+  node.append(calendar, detail);
+  return node;
+}
+
+function toolTabs() {
+  const node = el("nav", "tool-tabs");
+  node.setAttribute("aria-label", "Trip tools");
+  [
+    ["guide", "Guide", "Sights & ideas"],
+    ["driving", "Driving", "Routes & stops"],
+    ["reservations", "Reservations", `${checklist.filter((item) => item.status !== "Done").length} to review`],
+    ["offline", "Offline Kit", "Essentials"]
+  ].forEach(([id, title, note]) => {
+    const tab = button("", `tool-tab ${state.activeView === id ? "active" : ""}`, () => setState({ activeView: id }));
+    tab.innerHTML = `<strong>${title}</strong><small>${note}</small>`;
+    node.append(tab);
+  });
+  return node;
+}
+
+function workspace() {
+  const node = el("section", "workspace");
+  const region = selectedRegion();
+  const header = el("div", "workspace-header");
+  header.innerHTML = `<div><span class="atlas-label">Explore</span><h2>${viewTitle(region)}</h2></div>`;
+  const filters = el("div", "filters");
+  const search = el("label", "search-field");
+  search.innerHTML = `<span>${icon.search}</span>`;
+  const input = el("input");
+  input.placeholder = "Search sights, food, regions";
+  input.value = state.query;
+  input.addEventListener("input", (event) => setState({ query: event.target.value }));
+  search.append(input);
+  filters.append(search, button(`${icon.accessibility} Mary-friendly`, `toggle ${state.maryFriendly ? "active" : ""}`, () => setState({ maryFriendly: !state.maryFriendly })));
+  header.append(filters);
+  node.append(header);
+
+  if (state.activeView === "driving") node.append(drivingMode());
+  else if (state.activeView === "reservations") node.append(reservations());
+  else if (state.activeView === "offline") node.append(offlineKit());
+  else node.append(regionGuide(region));
+  return node;
+}
+
+function calendarPanel() {
+  const node = el("div", "calendar-panel");
+  const intro = el("div", "calendar-intro");
+  intro.innerHTML = `
+    <div>
+      <span class="mini-label">June 2026</span>
+      <h3>Itinerary calendar</h3>
+      <p>Select a date to concentrate on that day.</p>
+    </div>`;
+  intro.append(link("public/Central_Europe_Family_Trip_2026.ics", "Download ICS", "primary-button"));
+
+  const legend = el("div", "calendar-legend");
+  [
+    ["travel", "Travel / drive"],
+    ["booking", "Booking needed"],
+    ["easy", "Mary-friendly"],
+    ["split", "Group split"]
+  ].forEach(([kind, label]) => {
+    const item = el("span", kind, label);
+    legend.append(item);
+  });
+
+  const grid = el("div", "month-grid");
+  ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach((label) => grid.append(el("div", "weekday", label)));
+  const tripByDate = new Map(days.map((day) => [day.date, day]));
+  const start = new Date("2026-06-01T12:00:00");
+  for (let offset = 0; offset < 28; offset += 1) {
+    const date = new Date(start);
+    date.setDate(start.getDate() + offset);
+    const iso = date.toISOString().slice(0, 10);
+    const tripDay = tripByDate.get(iso);
+    const cell = tripDay ? calendarDayCell(tripDay) : el("div", "calendar-cell empty");
+    if (!tripDay) cell.innerHTML = `<span class="date-num">${date.getDate()}</span>`;
+    grid.append(cell);
+  }
+
+  node.append(intro, legend, grid);
+  return node;
+}
+
+function calendarDayCell(day) {
+  const leg = drivingLegs.find((item) => item.dayId === day.id);
+  const dayAttractions = attractions.filter((item) => item.dayIds?.includes(day.id)).slice(0, 2);
+  const needsBooking = /book|reserve|vignette|registration|required/i.test(day.bookingNote);
+  const isEasy = /good|excellent|flat|gentle/i.test(day.accessibility);
+  const classes = [
+    "calendar-cell",
+    `region-${day.regionId}`,
+    state.selectedDayId === day.id ? "selected" : "",
+    leg ? "has-drive" : "",
+    needsBooking ? "needs-booking" : "",
+    day.id === "d18" ? "group-split" : ""
+  ].filter(Boolean).join(" ");
+  const cell = button("", classes, () => setState({ selectedDayId: day.id }));
+  cell.innerHTML = `
+    <span class="date-num">${new Date(`${day.date}T12:00:00`).getDate()}</span>
+    <span class="calendar-place">${day.location}</span>
+    <strong>${day.title}</strong>
+    <small>${day.summary}</small>
+    ${leg ? mapPreview(leg, "calendar-map-thumb") : ""}
+    <span class="calendar-tags">
+      ${leg ? "<em>Drive</em>" : ""}
+      ${needsBooking ? "<em>Book</em>" : ""}
+      ${isEasy ? "<em>Accessible</em>" : ""}
+    </span>
+    ${dayAttractions.length ? `<span class="calendar-sights">${dayAttractions.map((item) => item.name).join(" · ")}</span>` : ""}
+  `;
+  return cell;
+}
+
+function regionGuide(region) {
+  const node = el("div", "guide-layout");
+  const q = state.query.trim().toLowerCase();
+  const day = selectedDay();
+  const cards = el("div", "cards-grid");
+  attractions
+    .filter((item) => {
+      const matchesRegion = state.activeView === "guide"
+        ? item.dayIds?.includes(day.id) || item.regionId === day.regionId
+        : item.regionId === state.activeView || item.dayIds?.includes(day.id);
+      const matchesAccess = !state.maryFriendly || item.accessibility === "Excellent" || item.accessibility === "Good";
+      const matchesQuery = !q || [item.name, item.summary, item.tags.join(" "), item.region].join(" ").toLowerCase().includes(q);
+      return matchesRegion && matchesAccess && matchesQuery;
+    })
+    .forEach((item) => cards.append(attractionCard(item)));
+
+  const sidebar = el("aside", "region-sidebar");
+  const visibleRegions = state.activeView === "guide" ? [region] : [region];
+  visibleRegions.forEach((item) => {
+    const brief = el("article", "region-brief");
+    brief.innerHTML = `<span class="mini-label">${item.dates}</span><h3>${item.name}</h3><p>${item.description}</p>`;
+    const suggestions = el("div", "suggestions");
+    item.suggestions.forEach((suggestion) => {
+      const row = el("div");
+      row.innerHTML = `<span>Star</span><span><strong>${suggestion.title}</strong><small>${suggestion.note}</small></span>`;
+      suggestions.append(row);
+    });
+    brief.append(suggestions);
+    sidebar.append(brief);
+  });
+  node.append(cards, sidebar);
+  return node;
+}
+
+function attractionCard(item) {
+  const card = el("article", "attraction-card");
+  card.innerHTML = `
+    <img src="${item.image}" alt="" loading="lazy">
+    <div class="card-body">
+      <div class="card-meta"><span>${item.region}</span><span class="access ${item.accessibility.toLowerCase()}">${item.accessibility}</span></div>
+      <h3>${item.name}</h3>
+      <p>${item.summary}</p>
+      <div class="tag-row">${item.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
+    </div>`;
+  const row = el("div", "link-row");
+  item.links.forEach((itemLink) => row.append(link(itemLink.url, itemLink.label || sourceHost(itemLink.url))));
+  card.querySelector(".card-body").append(row);
+  return card;
+}
+
+function drivingMode() {
+  const node = el("div", "drive-layout");
+  drivingLegs.forEach((leg) => {
+    const card = el("article", "drive-leg");
+    card.innerHTML = `
+      <div><span class="mini-label">${formatDay(leg.date)}</span><h3>${leg.from} → ${leg.to}</h3><p>${leg.distance} · ${leg.duration}. ${leg.recommended}</p></div>
+      ${mapPreview(leg, "drive-map-preview")}
+      <div class="drive-tools">${infoLine("Fuel", leg.fuel)}${infoLine("Tolls", leg.tolls)}${infoLine("Best stop", leg.stop)}</div>`;
+    const row = el("div", "link-row");
+    row.append(link(leg.mapUrl, "Route"), link(leg.nearbyFoodUrl, "Food nearby"), link(leg.nearbyFuelUrl, "Diesel nearby"));
+    card.append(row);
+    node.append(card);
+  });
+  return node;
+}
+
+function mapPreview(leg, className) {
+  return `
+    <span class="${className}" aria-label="Map preview for ${leg.from} to ${leg.to}">
+      <iframe
+        title="Map preview: ${leg.from} to ${leg.to}"
+        src="${leg.mapEmbedUrl}"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </span>`;
+}
+
+function reservations() {
+  const node = el("div", "reservation-grid");
+  checklist.forEach((item) => {
+    const card = el("article", `reservation-card ${item.priority.toLowerCase()}`);
+    card.innerHTML = `<span class="status-line">${item.status}</span><h3>${item.title}</h3><p>${item.note}</p><div class="card-meta"><span>${item.priority}</span><span>${item.date}</span></div>`;
+    card.append(link(item.url, "Official link"));
+    node.append(card);
+  });
+  return node;
+}
+
+function offlineKit() {
+  const node = el("div", "offline-layout");
+  const essentials = el("article", "kit-card");
+  essentials.innerHTML = "<h3>Always-Available Essentials</h3>";
+  const list = el("div", "kit-list");
+  emergencyLinks.forEach((item) => {
+    const row = link(item.url, "", "");
+    row.innerHTML = `<span><strong>${item.label}</strong><small>${item.note}</small></span>`;
+    list.append(row);
+  });
+  essentials.append(list);
+
+  const privateCard = el("article", "kit-card");
+  privateCard.innerHTML = "<h3>Private Details</h3><p>Sensitive addresses and confirmation numbers stay hidden until needed.</p>";
+  privateCard.innerHTML += "<p>This public family-share version does not include lodging addresses or reservation numbers.</p>";
+
+  const calendar = el("article", "kit-card wide");
+  calendar.innerHTML = "<h3>Calendar Import</h3><p>The trip calendar is prepared as an importable ICS file with lodging blocks, driving legs, major attractions, flights/train placeholders, and reminder items.</p>";
+  calendar.append(link("public/Central_Europe_Family_Trip_2026.ics", "Download trip calendar", "primary-button"));
+  node.append(essentials, privateCard, calendar);
+  return node;
+}
+
+function footer() {
+  const node = el("footer", "footer-note");
+  node.innerHTML = "<span>Research compiled from the trip packet plus official source links. Verify prices, hours, and seasonal schedules before June 2026 visits.</span>";
+  return node;
+}
+
+function viewTitle(region) {
+  if (state.activeView === "guide") return `${region.name} guide`;
+  if (state.activeView === "driving") return "Driving mode";
+  if (state.activeView === "reservations") return "Reservation checklist";
+  if (state.activeView === "offline") return "Offline kit";
+  return region.name;
+}
+
+function quickAction(title, text, handler) {
+  const node = button("", "quick-action", handler);
+  node.innerHTML = `<span><strong>${title}</strong><small>${text}</small></span><span>Next</span>`;
+  return node;
+}
+
+function button(label, className, handler) {
+  const node = el("button", className, label);
+  node.type = "button";
+  node.addEventListener("click", handler);
+  return node;
+}
+
+function infoLine(label, value) {
+  return `<div class="info-line"><span></span><span>${label}</span><strong>${value}</strong></div>`;
+}
+
+render();
+})();
+
+</script>
+  </body>
+</html>
